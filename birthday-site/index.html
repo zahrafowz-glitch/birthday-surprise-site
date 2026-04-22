@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-top: 30px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+        font-size: 1.2em;
+        line-height: 1.6;
+    }
+
+    .section {
+        background: rgba(255,255,255,0.15);
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 20px;
+        max-width: 600px;
+        backdrop-filter: blur(10px);
+        animation: fadeInUp 2s ease;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 15px;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        background: #fff;
+        color: #ff4b6e;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #ffe6ec;
+    }
+
+    #surprise {
+        display: none;
+        font-size: 1.4em;
+        margin-top: 15px;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #fff;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    @keyframes fadeInUp {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    #stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 10px;
+
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+#mainContent {
+    opacity: 0;
+    transform: scale(1.05);
+    transition: all 1.5s ease;
+}
+
+#mainContent.show {
+    opacity: 1;
+    transform: scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div id="passwordScreen" style="
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-family:sans-serif;
+    text-align:center;
+">
+
+    <h2>💖 A Special Surprise 💖</h2>
+    <p>Enter the password to unlock this page</p>
+
+    <input type="password" id="passwordInput" placeholder="Enter password"
+        style="padding:10px; border:none; border-radius:10px; margin-top:10px;">
+
+    <button onclick="checkPassword()" style="
+        margin-top:15px;
+        padding:10px 20px;
+        border:none;
+        border-radius:20px;
+        background:white;
+        color:#ff4b6e;
+        cursor:pointer;">
+        Unlock ❤️
+    </button>
+
+    <p id="errorMsg" style="color:yellow; margin-top:10px;"></p>
+
+</div>
+
+<div id="introScreen" style="
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    font-family:sans-serif;
+    z-index:999;
+">
+
+    <h1 id="introText" style="opacity:0;"></h1>
+
+</div>
+<div id="mainContent" style="display:none;">
+
+    <h1>Ennanga, Happy Birthday ❤️</h1>
+    <p>My heart, my happiness, my everything 💖</p>
+
+    <div class="section">
+        <h2>📸 you through my eyes</h2>
+        <img src="image/photo1.jpg.JPG">
+        <p>The day I fell in love ✨</p>
+        <img src="image/photo2.jpg.jpeg">
+        <p>Forever my favorite person ✨</p>
+    </div>
+
+    <div class="section">
+        <h2>💌 Why I Love You</h2>
+        <p>❤️ You make my life beautiful just by being in it</p>
+        <p>❤️ Your smile is my favorite sight</p>
+        <p>❤️ You are my peace, my home, my forever</p>
+    </div>
+
+    <div class="section">
+        <h2>🎁 A Little Surprise</h2>
+        <button onclick="showSurprise()">Click for Love 💕</button>
+        <div id="surprise">
+            🎉 Ennaku ungala romba pidikum ga 😘  
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎶 A Song For You</h2>
+        <p>This song reminds me of you... 💖</p>
+
+        <audio id="bgMusic" controls loop>
+            <source src="Partha Mudhal.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="section">
+        <h2>💖 My Message</h2>
+        <p>
+         Happy Birthday my love ❤️<br><br>
+            Alagu ma, you are the most precious part of my life.  
+            Loving you is the easiest and most beautiful thing I’ve ever done.  
+            I’m so lucky to walk this journey with you.  
+            <br><br>
+            Today is about celebrating you… but honestly,  
+            I celebrate you every single day 💕  
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>🎥 A Special clip</h2>
+        <p>The day i want to go back to.. 💖</p>
+
+        <video controls width="100%" style="border-radius: 15px;">
+            <source src="WhatsApp Video 2026-04-22 at 11.59.35 AM.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+    function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+    }
+
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+         }, 6000);
+    }, 300);
+
+    for (let i = 0; i < 80; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    document.getElementById("stars").appendChild(star);
+}
+    </script>
+
+</div>
+<script>
+function checkPassword() {
+    const correctPassword = "261025"; // 🔑 CHANGE THIS
+    const entered = document.getElementById("passwordInput").value;
+
+    if (entered === correctPassword) {
+         // Hide password screen
+        document.getElementById("passwordScreen").style.display = "none";
+
+        // Show intro screen
+        const intro = document.getElementById("introScreen");
+        const introText = document.getElementById("introText");
+
+        intro.style.display = "flex";
+
+        // Start typing
+        typeText("For you thangoo ❤️", "introText", 70);
+        introText.style.opacity = "1";
+
+        // After delay → show main content
+        setTimeout(() => {
+
+            intro.style.display = "none";
+
+            const main = document.getElementById("mainContent");
+            main.style.display = "block";
+
+            setTimeout(() => {
+                main.classList.add("show");
+            }, 50);
+
+            // Play music
+            const music = document.getElementById("bgMusic");
+            if (music) {
+                music.play().catch(() => {});
+            }
+
+            // Reveal images
+            revealElements();
+
+        }, 3000);
+    } else {
+        document.getElementById("errorMsg").innerText = "Wrong password 💔";
+    }
+}
+
+// Allow Enter key
+document.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        checkPassword();
+    }
+});
+function typeText(text, elementId, speed = 80) {
+    let i = 0;
+    const el = document.getElementById(elementId);
+    el.innerHTML = "";
+
+    function typing() {
+        if (i < text.length) {
+            el.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+// Image reveal
+function revealElements() {
+    const elements = document.querySelectorAll("img");
+
+    elements.forEach((el, index) => {
+        setTimeout(() => {
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+        }, index * 500);
+    });
+}
+
+</script>
+
+</body>
+</html>
